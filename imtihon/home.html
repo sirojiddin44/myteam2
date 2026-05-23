@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myteam - Design System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Livvic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Dizayn Tizimi Rang O'zgaruvchilari */
+      :root {
+        --midnight-green: #014e56;
+        --light-coral: #f67e7e;
+        --white: #ffffff;
+        --raptice-blue: #79c8c7;
+        --polis-blue: #2c6269;
+        --deep-jungle: #002529;
+        --sacramento-green: #004047;
+        --dark-green: #012f34;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Livvic", sans-serif;
+      }
+
+      body {
+        background-color: #fafafa;
+        color: var(--deep-jungle);
+        padding-bottom: 80px;
+      }
+
+      .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #eaeaea;
+        margin: 60px 0;
+      }
+
+      /* Header Stili */
+      .design-header {
+        background-color: var(--midnight-green);
+        color: var(--white);
+        padding: 50px 8%;
+        position: relative;
+        overflow: hidden;
+        background-image: radial-gradient(
+          circle at top right,
+          var(--sacramento-green),
+          transparent 45%
+        );
+        margin-bottom: 60px;
+      }
+
+      .brand-sub {
+        color: var(--light-coral);
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: lowercase;
+        margin-bottom: 5px;
+      }
+
+      .brand-title {
+        font-size: 36px;
+        font-weight: 700;
+      }
+
+      /* Bo'lim Umumiy Stili */
+      .section-heading {
+        font-size: 32px;
+        color: var(--polis-blue);
+        margin-bottom: 40px;
+        font-weight: 700;
+        border-bottom: 2px solid #eaeaea;
+        padding-bottom: 15px;
+      }
+
+      .sub-heading {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #888;
+        margin: 30px 0 20px 0;
+      }
+
+      /* 1. Colors Bo'limi */
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 25px;
+        margin-bottom: 20px;
+      }
+
+      .color-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #ffffff;
+        padding: 16px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+      }
+
+      .color-circle {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .color-info {
+        font-size: 12px;
+        line-height: 1.5;
+        color: #666;
+      }
+
+      .color-info strong {
+        font-size: 14px;
+        color: var(--deep-jungle);
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      /* 2. Typography Bo'limi */
+      .typo-layout {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 50px;
+      }
+
+      .font-family-showcase {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .ff-box {
+        padding: 20px 35px;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .ff-box.dark {
+        background-color: var(--deep-jungle);
+        color: #fff;
+      }
+      .ff-box.light {
+        background-color: #eaeaea;
+        color: var(--deep-jungle);
+      }
+      .ff-box h2 {
+        font-size: 36px;
+        font-weight: 700;
+      }
+      .ff-box p {
+        font-size: 12px;
+        margin-top: 5px;
+        text-transform: uppercase;
+      }
+
+      .h1-display {
+        font-size: 56px;
+        font-weight: 700;
+        color: var(--deep-jungle);
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+      .h2-display {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--deep-jungle);
+        line-height: 1.2;
+        margin-bottom: 25px;
+      }
+      .h3-display {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--midnight-green);
+        line-height: 1.3;
+        margin-bottom: 25px;
+      }
+      .h4-display {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--light-coral);
+      }
+
+      .body-text-1,
+      .body-text-2 {
+        line-height: 1.7;
+        color: #444;
+        margin-bottom: 35px;
+      }
+      .body-text-1 strong,
+      .body-text-2 strong {
+        display: block;
+        font-size: 16px;
+        color: var(--deep-jungle);
+        margin-bottom: 8px;
+      }
+      .body-text-1 {
+        font-size: 15px;
+      }
+      .body-text-2 {
+        font-size: 13px;
+        color: #666;
+      }
+
+      /* 3. Buttons Bo'limi */
+      .buttons-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .btn-zone {
+        padding: 40px;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .dark-zone {
+        background-color: var(--deep-jungle);
+      }
+      .light-zone {
+        background-color: #f0f2f2;
+      }
+
+      .zone-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--raptice-blue);
+        letter-spacing: 1.5px;
+        margin-bottom: 5px;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 5px;
+      }
+      .light-zone .zone-label {
+        color: #777;
+        border-bottom-color: rgba(0, 0, 0, 0.05);
+      }
+
+      .btn-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 20px;
+      }
+
+      .btn-state-label {
+        font-size: 12px;
+        color: #888;
+        min-width: 120px;
+      }
+      .dark-zone .btn-state-label {
+        color: #a3b8b9;
+      }
+
+      /* Tugma turlari */
+      .btn {
+        padding: 14px 36px;
+        border-radius: 28px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        background: transparent;
+        text-align: center;
+        min-width: 160px;
+      }
+
+      .btn-outline-white {
+        border-color: var(--white);
+        color: var(--white);
+      }
+      .btn-outline-white:hover {
+        background-color: var(--white);
+        color: var(--deep-jungle);
+      }
+
+      .btn-filled-white {
+        background-color: var(--white);
+        color: var(--deep-jungle);
+      }
+      .btn-filled-white:hover {
+        background-color: transparent;
+        color: var(--white);
+        border-color: var(--white);
+      }
+
+      .btn-filled-coral {
+        background-color: var(--light-coral);
+        color: var(--deep-jungle);
+      }
+      .btn-filled-coral:hover {
+        background-color: transparent;
+        color: var(--light-coral);
+        border-color: var(--light-coral);
+      }
+
+      .btn-outline-dark {
+        border-color: var(--deep-jungle);
+        color: var(--deep-jungle);
+      }
+      .btn-outline-dark:hover {
+        background-color: var(--deep-jungle);
+        color: var(--white);
+      }
+
+      .btn-filled-dark {
+        background-color: var(--deep-jungle);
+        color: var(--white);
+      }
+      .btn-filled-dark:hover {
+        background-color: transparent;
+        color: var(--deep-jungle);
+        border-color: var(--deep-jungle);
+      }
+
+      .btn:disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      /* 4. Form Elements Bo'limi */
+      .forms-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        background-color: var(--deep-jungle);
+        padding: 50px;
+        border-radius: 16px;
+      }
+
+      .form-box {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+      }
+
+      .form-box-title {
+        color: var(--white);
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        opacity: 0.5;
+        margin-bottom: -15px;
+      }
+
+      .input-row {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .input-state-name {
+        font-size: 11px;
+        color: #4d6e72;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .custom-input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #4d6e72;
+        padding: 12px 0;
+        color: var(--white);
+        font-size: 16px;
+        outline: none;
+        resize: none;
+        transition: border-color 0.3s;
+      }
+
+      .custom-input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* Input status holatlari */
+      .input-row.active .custom-input {
+        border-bottom-color: var(--raptice-blue);
+      }
+
+      .input-row.error .custom-input {
+        border-bottom-color: var(--light-coral);
+      }
+
+      .error-message {
+        color: var(--light-coral);
+        font-size: 11px;
+        position: absolute;
+        bottom: -20px;
+        left: 0;
+        font-style: italic;
+      }
+
+      /* Mobil qurilmalar uchun moslashuvchanlik (Responsive) */
+      @media (max-width: 992px) {
+        .typo-layout,
+        .buttons-layout,
+        .forms-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="design-header">
+      <p class="brand-sub">myteam</p>
+      <h1 class="brand-title">Design System</h1>
+    </header>
+
+    <div class="container">
+      <section class="section">
+        <h2 class="section-heading">Colors</h2>
+
+        <h3 class="sub-heading">Primary</h3>
+        <div class="color-grid">
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #014e56"></div>
+            <div class="color-info">
+              <strong>Midnight Green</strong>
+              HEX: #014E56<br />RGB: rgb(1, 78, 86)
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #f67e7e"></div>
+            <div class="color-info">
+              <strong>Light Coral</strong>
+              HEX: #F67E7E<br />RGB: rgb(246, 126, 126)
+            </div>
+          </div>
+          <div class="color-card">
+            <div
+              class="color-circle"
+              style="background-color: #ffffff; border: 1px solid #eaeaea"
+            ></div>
+            <div class="color-info">
+              <strong>White</strong>
+              HEX: #FFFFFF<br />RGB: rgb(255, 255, 255)
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Secondary</h3>
+        <div class="color-grid">
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #79c8c7"></div>
+            <div class="color-info">
+              <strong>Raptice Blue</strong>
+              HEX: #79C8C7<br />RGB: rgb(121, 200, 199)
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #2c6269"></div>
+            <div class="color-info">
+              <strong>Polis Blue</strong>
+              HEX: #2C6269<br />RGB: rgb(44, 98, 105)
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #002529"></div>
+            <div class="color-info">
+              <strong>Deep Jungle Green</strong>
+              HEX: #002529<br />RGB: rgb(0, 37, 41)
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #004047"></div>
+            <div class="color-info">
+              <strong>Sacramento Green</strong>
+              HEX: #004047<br />RGB: rgb(0, 64, 71)
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-circle" style="background-color: #012f34"></div>
+            <div class="color-info">
+              <strong>Dark Green</strong>
+              HEX: #012F34<br />RGB: rgb(1, 47, 52)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section class="section">
+        <h2 class="section-heading">Typography</h2>
+
+        <div class="font-family-showcase">
+          <div class="ff-box dark">
+            <h2>Aa</h2>
+            <p>Livvic Bold</p>
+          </div>
+          <div class="ff-box light">
+            <h2>Aa</h2>
+            <p>Livvic Regular</p>
+          </div>
+        </div>
+
+        <div class="typo-layout">
+          <div class="typo-left">
+            <h3 class="sub-heading" style="margin-top: 0">Headings</h3>
+            <h1 class="h1-display">Quick waltz</h1>
+            <h2 class="h2-display">Grabs quick waltz</h2>
+            <h3 class="h3-display">Jived fox nymph grabs quick waltz</h3>
+            <h4 class="h4-display">Jived fox nymph grabs quick waltz</h4>
+          </div>
+
+          <div class="typo-right">
+            <h3 class="sub-heading" style="margin-top: 0">Body</h3>
+            <p class="body-text-1">
+              <strong>Body 1 (Livvic Regular, 15px, 28px Line)</strong>
+              Sed egestas, ante et vulputate volutpat, eros pede semper est,
+              vitae luctus metus libero eu augue. Morbi purus libero, faucibus
+              adipiscing, commodo quis, gravida id, est. Sed lectus. Praesent
+              elementum hendrerit tortor. Sed semper lorem at felis. Vestibulum
+              volutpat, lacus a ultrices sagittis, mi neque.
+            </p>
+            <p class="body-text-2">
+              <strong>Body 2 (Livvic Bold, 13px, 24px Line)</strong>
+              Sed egestas, ante et vulputate volutpat, eros pede semper est,
+              vitae luctus metus libero eu augue. Morbi purus libero, faucibus
+              adipiscing, commodo quis, gravida id, est. Sed lectus. Praesent
+              elementum hendrerit tortor. Sed semper lorem at felis. Vestibulum
+              volutpat, lacus a ultrices sagittis, mi neque.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section class="section">
+        <h2 class="section-heading">Buttons</h2>
+
+        <div class="buttons-layout">
+          <div class="btn-zone dark-zone">
+            <p class="zone-label">Primary (Dark Bg)</p>
+
+            <div class="btn-row">
+              <span class="btn-state-label">Normal / Light</span>
+              <button class="btn btn-outline-white">contact us</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-state-label">Hover State</span>
+              <button class="btn btn-filled-white">contact us</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-state-label">Disabled State</span>
+              <button class="btn btn-outline-white" disabled>contact us</button>
+            </div>
+
+            <p class="zone-label" style="margin-top: 25px">Secondary</p>
+            <div class="btn-row">
+              <span class="btn-state-label">Normal State</span>
+              <button class="btn btn-filled-white">contact us</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-state-label">Hover State</span>
+              <button class="btn btn-filled-coral">contact us</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-state-label">Disabled State</span>
+              <button class="btn btn-filled-coral" disabled>contact us</button>
+            </div>
+          </div>
+
+          <div class="btn-zone light-zone">
+            <p class="zone-label">Primary (Light Bg)</p>
+
+            <div class="btn-row">
+              <span class="btn-state-label">Normal State</span>
+              <button class="btn btn-outline-dark">contact us</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-state-label">Hover State</span>
+              <button class="btn btn-filled-dark">contact us</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-state-label">Disabled State</span>
+              <button class="btn btn-outline-dark" disabled>contact us</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section class="section">
+        <h2 class="section-heading">Form Elements</h2>
+
+        <div class="forms-layout">
+          <div class="form-box">
+            <span class="form-box-title">TEXT AREA</span>
+
+            <div class="input-row">
+              <span class="input-state-name">Normal State</span>
+              <textarea
+                class="custom-input"
+                placeholder="Insert your message here"
+              ></textarea>
+            </div>
+
+            <div class="input-row active">
+              <span class="input-state-name">Active State</span>
+              <textarea
+                class="custom-input"
+                placeholder="This is my message here"
+              ></textarea>
+            </div>
+
+            <div class="input-row error">
+              <span class="input-state-name">Error State</span>
+              <textarea
+                class="custom-input"
+                placeholder="Insert your message here"
+              ></textarea>
+              <span class="error-message">This field is required</span>
+            </div>
+          </div>
+
+          <div class="form-box">
+            <span class="form-box-title">TEXT FIELD</span>
+
+            <div class="input-row">
+              <span class="input-state-name">Normal State</span>
+              <input type="text" class="custom-input" placeholder="Title" />
+            </div>
+
+            <div class="input-row active">
+              <span class="input-state-name">Active State</span>
+              <input
+                type="text"
+                class="custom-input"
+                placeholder="This is my message here"
+              />
+            </div>
+
+            <div class="input-row error">
+              <span class="input-state-name">Error State</span>
+              <input type="text" class="custom-input" placeholder="Title" />
+              <span class="error-message">This field is required</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

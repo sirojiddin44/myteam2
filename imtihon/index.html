@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myteam | Full Figma Multi-page Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Livvic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Livvic:wght@500;600;700&display=swap");
+
+      :root {
+        --midnight-green: #014e56;
+        --light-coral: #f67e7e;
+        --white: #ffffff;
+        --rapture-blue: #79c8c7;
+        --police-blue: #2c6269;
+        --deep-jungle-green: #004047;
+        --sacramento-state-green: #012f34;
+        --dark-green: #002529;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Livvic", sans-serif;
+        background-color: var(--midnight-green);
+        color: var(--white);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1110px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+      }
+
+      .page-break {
+        height: 12px;
+        background: repeating-linear-gradient(
+          45deg,
+          var(--police-blue),
+          var(--police-blue) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+        border: none;
+        margin: 100px 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 600;
+        height: 48px;
+        border-radius: 24px;
+        cursor: pointer;
+        transition: all 0.25s ease-in-out;
+        background: transparent;
+        text-decoration: none;
+      }
+
+      .btn--primary {
+        width: 153px;
+        border: 2px solid var(--white);
+        color: var(--white);
+      }
+
+      .btn--primary:hover {
+        background-color: var(--white);
+        color: var(--midnight-green);
+      }
+
+      .btn--dark {
+        width: 153px;
+        border: 2px solid var(--sacramento-state-green);
+        color: var(--sacramento-state-green);
+      }
+
+      .btn--dark:hover {
+        background-color: var(--sacramento-state-green);
+        color: var(--white);
+      }
+
+      .decor-pattern {
+        position: absolute;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .decor-circle {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background-color: var(--police-blue);
+        opacity: 0.3;
+      }
+
+      .decor-semicircle {
+        width: 100px;
+        height: 200px;
+        border-radius: 0 100px 100px 0;
+        background-color: var(--light-coral);
+      }
+
+      .header {
+        padding-top: 73px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .header__nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header__left {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+      }
+
+      .logo {
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .header__menu {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+
+      .header__link {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--white);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .header__link:hover,
+      .header__link--active {
+        color: var(--light-coral);
+      }
+
+      .footer {
+        background-color: var(--dark-green);
+        padding: 88px 0;
+      }
+
+      .footer__grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .footer__main {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .footer__menu {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+
+      .footer__link {
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .footer__link:hover {
+        color: var(--light-coral);
+      }
+
+      .footer__address {
+        font-style: normal;
+        font-size: 15px;
+        line-height: 25px;
+        opacity: 0.6;
+      }
+
+      .footer__right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 51px;
+      }
+
+      .footer__socials {
+        display: flex;
+        gap: 16px;
+      }
+
+      .footer__social-icon {
+        width: 24px;
+        height: 24px;
+        fill: var(--white);
+        transition: fill 0.2s;
+      }
+
+      .footer__social-icon:hover {
+        fill: var(--light-coral);
+      }
+
+      .footer__copy {
+        font-size: 15px;
+        opacity: 0.6;
+      }
+
+      .hero {
+        padding: 120px 0 250px 0;
+        position: relative;
+      }
+
+      .hero__wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .hero__title {
+        font-size: 100px;
+        line-height: 100px;
+        font-weight: 700;
+        max-width: 650px;
+      }
+
+      .hero__title span {
+        color: var(--light-coral);
+      }
+
+      .hero__right {
+        max-width: 445px;
+        margin-top: 15px;
+      }
+
+      .decor-line {
+        width: 50px;
+        height: 4px;
+        margin-bottom: 79px;
+      }
+      .decor-line--teal {
+        background-color: var(--rapture-blue);
+      }
+      .decor-line--coral {
+        background-color: var(--light-coral);
+        margin-bottom: 54px;
+      }
+
+      .hero__text {
+        font-size: 18px;
+        line-height: 28px;
+        opacity: 0.8;
+      }
+
+      .features {
+        background-color: var(--sacramento-state-green);
+        padding: 140px 0;
+        position: relative;
+      }
+
+      .features__wrapper {
+        display: flex;
+        justify-content: space-between;
+        gap: 50px;
+      }
+
+      .features__left {
+        max-width: 445px;
+      }
+
+      .features__heading {
+        font-size: 48px;
+        line-height: 48px;
+        font-weight: 700;
+      }
+
+      .features__list {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        max-width: 540px;
+      }
+
+      .feature-item {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+      }
+
+      .feature-item__icon {
+        width: 72px;
+        height: 72px;
+        flex-shrink: 0;
+      }
+
+      .feature-item__title {
+        color: var(--light-coral);
+        font-size: 18px;
+        margin-bottom: 12px;
+        font-weight: 700;
+      }
+
+      .feature-item__desc {
+        font-size: 15px;
+        line-height: 25px;
+        opacity: 0.75;
+      }
+
+      .testimonials {
+        padding: 140px 0;
+        position: relative;
+      }
+
+      .testimonials__title {
+        text-align: center;
+        font-size: 48px;
+        line-height: 48px;
+        max-width: 932px;
+        margin: 0 auto 90px auto;
+      }
+
+      .testimonials__title span {
+        color: var(--rapture-blue);
+      }
+
+      .testimonials__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        text-align: center;
+        position: relative;
+      }
+
+      .testimonial-card__quote {
+        font-size: 15px;
+        line-height: 25px;
+        margin-bottom: 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .testimonial-card__author {
+        color: var(--rapture-blue);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .testimonial-card__role {
+        font-style: italic;
+        font-size: 13px;
+        opacity: 0.7;
+        display: block;
+        margin-top: 4px;
+      }
+
+      .testimonial-card__avatar {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        margin: 32px auto 0 auto;
+        object-fit: cover;
+        border: 2px solid var(--rapture-blue);
+      }
+
+      .cta {
+        background-color: var(--light-coral);
+        padding: 76px 0;
+        position: relative;
+      }
+
+      .cta__wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .cta__title {
+        font-size: 48px;
+        color: var(--sacramento-state-green);
+        font-weight: 700;
+      }
+
+      /* ========================================================
+       5. SAHIFA 2: ABOUT PAGE STYLES
+       ======================================================== */
+      .about-hero {
+        padding: 120px 0;
+      }
+
+      .about-hero__wrapper {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .about-hero__title {
+        font-size: 64px;
+        font-weight: 700;
+      }
+
+      .about-hero__right {
+        max-width: 730px;
+      }
+
+      .about-hero__text {
+        font-size: 18px;
+        line-height: 28px;
+      }
+
+      .directors {
+        background-color: var(--deep-jungle-green);
+        padding: 140px 0;
+        position: relative;
+      }
+
+      .directors__title {
+        text-align: center;
+        font-size: 48px;
+        margin-bottom: 64px;
+      }
+
+      .directors__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 76px 30px;
+      }
+
+      .director-card {
+        background-color: var(--sacramento-state-green);
+        padding: 32px 24px 56px 24px;
+        text-align: center;
+        position: relative;
+        min-height: 284px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .director-card__avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        margin-bottom: 16px;
+        object-fit: cover;
+        border: 2px solid var(--rapture-blue);
+      }
+
+      .director-card__name {
+        color: var(--rapture-blue);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .director-card__role {
+        font-style: italic;
+        font-size: 15px;
+        opacity: 0.8;
+        margin-top: 4px;
+      }
+
+      .director-card__toggle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background-color: var(--light-coral);
+        color: var(--sacramento-state-green);
+        font-size: 28px;
+        border: none;
+        cursor: pointer;
+        position: absolute;
+        bottom: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.3s,
+          background-color 0.3s;
+      }
+
+      /* FIGMA ACTIVE CARD OPEN STATE */
+      .director-card--active {
+        background-color: var(--dark-green);
+      }
+
+      .director-card--active .director-card__toggle {
+        background-color: var(--rapture-blue);
+        transform: translateX(-50%) rotate(45deg);
+      }
+
+      .director-card__quote {
+        font-size: 15px;
+        line-height: 25px;
+        margin-bottom: 24px;
+      }
+
+      .director-card__socials {
+        display: flex;
+        gap: 16px;
+      }
+
+      .clients {
+        background-color: var(--sacramento-state-green);
+        padding: 140px 0;
+        text-align: center;
+      }
+
+      .clients__title {
+        font-size: 48px;
+        margin-bottom: 64px;
+      }
+
+      .clients__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 32px;
+      }
+
+      .client-logo {
+        font-size: 24px;
+        font-weight: 700;
+        opacity: 0.5;
+        letter-spacing: -1px;
+      }
+
+      .contact {
+        padding: 120px 0;
+      }
+
+      .contact__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 120px;
+      }
+
+      .contact__left h1 {
+        font-size: 64px;
+        margin-bottom: 16px;
+        font-weight: 700;
+      }
+
+      .contact__left h2 {
+        color: var(--light-coral);
+        font-size: 32px;
+        margin-bottom: 40px;
+      }
+
+      .contact__bullets {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .contact-bullet {
+        display: flex;
+        align-items: center;
+        gap: 23px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .contact-bullet__icon {
+        width: 72px;
+        height: 72px;
+        flex-shrink: 0;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .form-field {
+        position: relative;
+        border-bottom: 1px solid var(--white);
+        padding-bottom: 12px;
+      }
+
+      .form-field__input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .form-field__input::placeholder {
+        color: var(--white);
+        opacity: 0.6;
+      }
+
+      /* FIGMA INVALID FORM INPUT ERROR STATE */
+      .form-field--error {
+        border-bottom-color: var(--light-coral);
+      }
+
+      .form-field__error-text {
+        color: var(--light-coral);
+        font-size: 12px;
+        font-style: italic;
+        font-weight: 600;
+        position: absolute;
+        bottom: -20px;
+        left: 0;
+        display: none;
+      }
+
+      .form-field--error .form-field__error-text {
+        display: block;
+      }
+
+      .btn--submit {
+        width: 123px;
+        background-color: var(--white);
+        color: var(--sacramento-state-green);
+        border: none;
+      }
+
+      .btn--submit:hover {
+        background-color: var(--rapture-blue);
+      }
+
+      @media (max-width: 992px) {
+        .header {
+          padding-top: 56px;
+        }
+
+        .hero__wrapper,
+        .features__wrapper,
+        .cta__wrapper,
+        .about-hero__wrapper,
+        .clients__row,
+        .contact__grid {
+          flex-direction: column;
+          text-align: center;
+          align-items: center;
+          gap: 64px;
+        }
+
+        .testimonials__grid,
+        .directors__grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 64px 32px;
+        }
+
+        .hero__title {
+          font-size: 72px;
+          line-height: 72px;
+        }
+
+        .hero__right,
+        .features__list,
+        .about-hero__right {
+          max-width: 100%;
+        }
+
+        .decor-line {
+          margin: 0 auto 32px auto;
+        }
+
+        .feature-item,
+        .contact-bullet {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .footer__grid {
+          flex-direction: column;
+          align-items: center;
+          gap: 40px;
+          text-align: center;
+        }
+
+        .footer__right {
+          align-items: center;
+          gap: 24px;
+        }
+
+        .btn--submit {
+          align-self: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .header__nav {
+          flex-direction: column;
+          gap: 24px;
+        }
+
+        .header__left {
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .footer__menu {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .hero__title {
+          font-size: 40px;
+          line-height: 40px;
+        }
+
+        .features__heading,
+        .testimonials__title,
+        .cta__title,
+        .about-hero__title,
+        .directors__title,
+        .clients__title,
+        .contact__left h1 {
+          font-size: 32px;
+          line-height: 32px;
+        }
+
+        .testimonials__grid,
+        .directors__grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-section-wrapper">
+      <header class="header">
+        <div class="container header__nav">
+          <div class="header__left">
+            <a href="#" class="logo">myteam</a>
+            <nav aria-label="Primary Navigation">
+              <ul class="header__menu">
+                <li>
+                  <a
+                    href="./home.html"
+                    class="header__link header__link--active"
+                    >home</a
+                  >
+                </li>
+                <li><a href="#" class="header__link">about</a></li>
+              </ul>
+            </nav>
+          </div>
+          <a href="#" class="btn btn--primary">contact us</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container hero__wrapper">
+            <h1 class="hero__title">Find the<br />best <span>talent</span></h1>
+            <div class="hero__right">
+              <div class="decor-line decor-line--teal"></div>
+              <p class="hero__text">
+                Finding the right people and building high performing teams can
+                be hard. Most companies aren’t tapping into the abundance of
+                global talent. We’re about to change that.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="features">
+          <div class="container features__wrapper">
+            <div class="features__left">
+              <div class="decor-line decor-line--coral"></div>
+              <h2 class="features__heading">
+                Build & manage distributed teams like no one else.
+              </h2>
+            </div>
+            <div class="features__list">
+              <article class="feature-item">
+                <svg class="feature-item__icon" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r="36" fill="#2C6269" />
+                  <path
+                    d="M36 20c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 18c-6.6 0-20 3.3-20 10v4h40v4c0-6.7-13.4-10-20-10z"
+                    fill="#F67E7E"
+                  />
+                </svg>
+                <div>
+                  <h3 class="feature-item__title">Experienced Individuals</h3>
+                  <p class="feature-item__desc">
+                    Our network is made up of highly experienced professionals
+                    who are passionate about what they do.
+                  </p>
+                </div>
+              </article>
+              <article class="feature-item">
+                <svg class="feature-item__icon" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r="36" fill="#2C6269" />
+                  <path
+                    d="M40 20H24v24h16V20zm-2 18H26V22h12v16z"
+                    fill="#F67E7E"
+                  />
+                </svg>
+                <div>
+                  <h3 class="feature-item__title">Easy to Implement</h3>
+                  <p class="feature-item__desc">
+                    Our processes have been refined over years of implementation
+                    meaning our teams always deliver.
+                  </p>
+                </div>
+              </article>
+              <article class="feature-item">
+                <svg class="feature-item__icon" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r="36" fill="#2C6269" />
+                  <path
+                    d="M20 44h6v-6h-6v6zm10 0h6v-12h-6v12zm10 0h6v-20h-6v20zm10 0h6v-28h-6v28z"
+                    fill="#F67E7E"
+                  />
+                </svg>
+                <div>
+                  <h3 class="feature-item__title">Enhanced Productivity</h3>
+                  <p class="feature-item__desc">
+                    Our customized platform with in-built analytics helps you
+                    manage your distributed teams.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="testimonials">
+          <div class="container">
+            <h2 class="testimonials__title">
+              Delivering real results for top companies. Some of our
+              <span>success stories.</span>
+            </h2>
+            <div class="testimonials__grid">
+              <blockquote class="testimonial-card">
+                <p class="testimonial-card__quote">
+                  “The team perfectly fit the specialized skill set required.
+                  They focused on the most essential features helping us launch
+                  the platform eight months faster than planned.”
+                </p>
+                <cite class="testimonial-card__author">Kady Baker</cite>
+                <span class="testimonial-card__role"
+                  >Product Manager at Bookmark</span
+                >
+                <img
+                  class="testimonial-card__avatar"
+                  src="./img/kady (1).jpg"
+                  alt="Kady Baker"
+                />
+              </blockquote>
+              <blockquote class="testimonial-card">
+                <p class="testimonial-card__quote">
+                  “We needed to automate our entire onboarding process. The team
+                  came in and built out the whole journey. Since going live,
+                  user retention has gone through the roof!”
+                </p>
+                <cite class="testimonial-card__author">Aiysha Reese</cite>
+                <span class="testimonial-card__role">Founder of Manage</span>
+                <img
+                  class="testimonial-card__avatar"
+                  src="./img/aisha (1).jpg"
+                  alt="Aiysha Reese"
+                />
+              </blockquote>
+              <blockquote class="testimonial-card">
+                <p class="testimonial-card__quote">
+                  “Amazing. Our team helped us build an app that delivered a new
+                  experience for hiring a physio. The launch was an instant
+                  success with 100k downloads in the first month.”
+                </p>
+                <cite class="testimonial-card__author">Arthur Clarke</cite>
+                <span class="testimonial-card__role"
+                  >Co-founder of MyPhysio</span
+                >
+                <img
+                  class="testimonial-card__avatar"
+                  src="./img/arthur (1).jpg"
+                  alt="Arthur Clarke"
+                />
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta">
+          <div class="container cta__wrapper">
+            <h2 class="cta__title">Ready to get started?</h2>
+            <a href="#" class="btn btn--dark">contact us</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__grid">
+          <div class="footer__main">
+            <a href="#" class="logo">myteam</a>
+            <ul class="footer__menu">
+              <li><a href="#" class="footer__link">home</a></li>
+              <li><a href="#" class="footer__link">about</a></li>
+            </ul>
+          </div>
+          <address class="footer__address">
+            <p>987 Hillcrest Lane</p>
+            <p>Irvine, CA</p>
+            <p>Call Us : 949-833-7432</p>
+          </address>
+          <div class="footer__right">
+            <div class="footer__socials">
+              <svg class="footer__social-icon" viewBox="0 0 24 24" width="24">
+                <path
+                  d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                />
+              </svg>
+              <svg class="footer__social-icon" viewBox="0 0 24 24" width="24">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                />
+              </svg>
+            </div>
+            <p class="footer__copy">Copyright 2026. All Rights Reserved</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <hr class="page-break" />
+
+    <div class="site-section-wrapper">
+      <header class="header">
+        <div class="container header__nav">
+          <div class="header__left">
+            <a href="#" class="logo">myteam</a>
+            <ul class="header__menu">
+              <li><a href="#" class="header__link">home</a></li>
+              <li>
+                <a href="#" class="header__link header__link--active">about</a>
+              </li>
+            </ul>
+          </div>
+          <a href="#" class="btn btn--primary">contact us</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="about-hero">
+          <div class="container about-hero__wrapper">
+            <h1 class="about-hero__title">About</h1>
+            <div class="about-hero__right">
+              <div class="decor-line decor-line--coral"></div>
+              <p class="about-hero__text">
+                We help companies build dynamic teams made up of top global
+                talent. Using our network of passionate professionals we drive
+                innovation and deliver incredible outcomes. Talented, diverse
+                teams shape the best products and experiences. We’ll bring those
+                teams to you.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="directors">
+          <div class="container">
+            <h2 class="directors__title">Meet the directors</h2>
+            <div class="directors__grid">
+              <article class="director-card">
+                <img
+                  class="director-card__avatar"
+                  src="./img/nikita.jpg"
+                  alt="Nikita Marks"
+                />
+                <h3 class="director-card__name">Nikita Marks</h3>
+                <span class="director-card__role">Founder & CEO</span>
+                <button class="director-card__toggle">+</button>
+              </article>
+
+              <article class="director-card">
+                <img
+                  class="director-card__avatar"
+                  src="./img/cristian.jpg"
+                  alt="Christian Duncan"
+                />
+                <h3 class="director-card__name">Christian Duncan</h3>
+                <span class="director-card__role">Co-founder & COO</span>
+                <button class="director-card__toggle">+</button>
+              </article>
+
+              <article class="director-card">
+                <img
+                  class="director-card__avatar"
+                  src="./img/cruz.jpg"
+                  alt="Cruz Hamer"
+                />
+                <h3 class="director-card__name">Cruz Hamer</h3>
+                <span class="director-card__role">Co-founder & CTO</span>
+                <button class="director-card__toggle">+</button>
+              </article>
+
+              <article class="director-card">
+                <img
+                  class="director-card__avatar"
+                  src="./img/drake.jpg"
+                  alt="Drake Heaton"
+                />
+                <h3 class="director-card__name">Drake Heaton</h3>
+                <span class="director-card__role"
+                  >Business Development Lead</span
+                >
+                <button class="director-card__toggle">+</button>
+              </article>
+
+              <article class="director-card">
+                <img
+                  class="director-card__avatar"
+                  src="./img/griffin.jpg"
+                  alt="Griffin Wise"
+                />
+                <h3 class="director-card__name">Griffin Wise</h3>
+                <span class="director-card__role">Lead Marketing</span>
+                <button class="director-card__toggle">+</button>
+              </article>
+
+              <article class="director-card director-card--active">
+                <h3 class="director-card__name">Aden Allan</h3>
+                <p class="director-card__quote">
+                  “Empowered teams create truly amazing products. Set the north
+                  star and let them follow it.”
+                </p>
+                <div class="director-card__socials">
+                  <svg viewBox="0 0 24 24" width="20" fill="#fff">
+                    <path
+                      d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                    />
+                  </svg>
+                </div>
+                <button class="director-card__toggle">+</button>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="clients">
+          <div class="container">
+            <h2 class="clients__title">Some of our clients</h2>
+            <div class="clients__row">
+              <div class="client-logo">the verge</div>
+              <div class="client-logo">The Jakarta Post</div>
+              <div class="client-logo">the guardian</div>
+              <div class="client-logo">techradar</div>
+              <div class="client-logo">GADGETS NOW</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__grid">
+          <div class="footer__main"><a href="#" class="logo">myteam</a></div>
+          <address class="footer__address">
+            <p>987 Hillcrest Lane, Irvine, CA</p>
+          </address>
+          <div class="footer__right">
+            <p class="footer__copy">Copyright 2026. All Rights Reserved</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <hr class="page-break" />
+
+    <div class="site-section-wrapper">
+      <header class="header">
+        <div class="container header__nav">
+          <div class="header__left">
+            <a href="#" class="logo">myteam</a>
+            <ul class="header__menu">
+              <li><a href="#" class="header__link">home</a></li>
+              <li><a href="#" class="header__link">about</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="contact">
+          <div class="container contact__grid">
+            <div class="contact__left">
+              <h1>Contact</h1>
+              <h2>Ask us about</h2>
+              <div class="contact__bullets">
+                <div class="contact-bullet">
+                  <svg class="contact-bullet__icon" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="36" fill="#2C6269" />
+                    <path
+                      d="M36 20c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 18c-6.6 0-20 3.3-20 10v4h40v4c0-6.7-13.4-10-20-10z"
+                      fill="#F67E7E"
+                    />
+                  </svg>
+                  <p>The quality of our talent network</p>
+                </div>
+                <div class="contact-bullet">
+                  <svg class="contact-bullet__icon" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="36" fill="#2C6269" />
+                    <path
+                      d="M40 20H24v24h16V20zm-2 18H26V22h12v16z"
+                      fill="#F67E7E"
+                    />
+                  </svg>
+                  <p>Usage & implementation of our software</p>
+                </div>
+                <div class="contact-bullet">
+                  <svg class="contact-bullet__icon" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="36" fill="#2C6269" />
+                    <path
+                      d="M20 44h6v-6h-6v6zm10 0h6v-12h-6v12zm10 0h6v-20h-6v20zm10 0h6v-28h-6v28z"
+                      fill="#F67E7E"
+                    />
+                  </svg>
+                  <p>How we help drive innovation</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault()">
+              <div class="form-field">
+                <input
+                  class="form-field__input"
+                  type="text"
+                  placeholder="Name"
+                  required
+                />
+                <span class="form-field__error-text"
+                  >This field is required</span
+                >
+              </div>
+
+              <div class="form-field form-field--error">
+                <input
+                  class="form-field__input"
+                  type="email"
+                  placeholder="Email Address"
+                  value="invalid-email-format"
+                  required
+                />
+                <span class="form-field__error-text"
+                  >This field is required / Invalid format</span
+                >
+              </div>
+
+              <div class="form-field">
+                <input
+                  class="form-field__input"
+                  type="text"
+                  placeholder="Company Name"
+                />
+                <span class="form-field__error-text"
+                  >This field is required</span
+                >
+              </div>
+              <div class="form-field">
+                <input
+                  class="form-field__input"
+                  type="text"
+                  placeholder="Title"
+                />
+                <span class="form-field__error-text"
+                  >This field is required</span
+                >
+              </div>
+              <div class="form-field">
+                <textarea
+                  class="form-field__input"
+                  placeholder="Message"
+                  rows="3"
+                  required
+                ></textarea>
+                <span class="form-field__error-text"
+                  >This field is required</span
+                >
+              </div>
+
+              <button type="submit" class="btn btn--submit">submit</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__grid">
+          <div class="footer__main"><a href="#" class="logo">myteam</a></div>
+          <address class="footer__address">
+            <p>987 Hillcrest Lane, Irvine, CA</p>
+          </address>
+          <div class="footer__right">
+            <p class="footer__copy">Copyright 2026. All Rights Reserved</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
